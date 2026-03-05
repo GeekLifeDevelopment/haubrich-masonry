@@ -1,0 +1,28 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import CallToAction from '../components/CallToAction.astro';
+---
+
+<MainLayout
+  title="Services | Haubrich Masonry"
+  description="Explore basement waterproofing, foundation repair, masonry restoration, and new masonry services by Haubrich Masonry."
+>
+  <section class="section">
+    <div class="container">
+      <h1>Our Masonry & Foundation Services</h1>
+      <p><strong>Dealing with basement water, foundation cracks, or failing masonry?</strong></p>
+      <p>
+        We help homeowners in Racine, Kenosha, and nearby Southeastern Wisconsin communities protect
+        and restore their properties with practical, long-lasting masonry solutions.
+      </p>
+      <p>
+        <a class="btn" href="tel:+12627707262">Call Now</a>
+        <a class="btn btn-secondary" href="/contact">Request Free Estimate</a>
+      </p>
+    </div>
+  </section>
+
+  <ServicesGrid />
+  <CallToAction />
+</MainLayout>

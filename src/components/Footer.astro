@@ -1,0 +1,82 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="/" class="footer-logo" aria-label="Haubrich Masonry home">
+        <img
+          src="/images/logo.png"
+          alt="Haubrich Masonry"
+          width="306"
+          height="140"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <p>
+        <a href="tel:+12627707262">262-770-7262</a>
+      </p>
+      <p>Serving Racine, Kenosha and surrounding Southeastern Wisconsin communities.</p>
+    </div>
+
+    <nav aria-label="Footer quick links">
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/reviews">Reviews</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-gray);
+    color: var(--color-white);
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .site-footer h2 {
+    color: var(--color-white);
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-logo img {
+    width: 12.5rem;
+    height: auto;
+  }
+
+  .site-footer a {
+    color: var(--color-white);
+  }
+
+  .site-footer a:hover,
+  .site-footer a:focus-visible {
+    color: var(--color-primary);
+  }
+
+  .site-footer ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+</style>

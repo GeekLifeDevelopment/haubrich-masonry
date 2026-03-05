@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">New Masonry Projects Placeholder</title>
+  <desc id="desc">Placeholder image for new masonry projects service</desc>
+  <rect width="1200" height="750" fill="#1A1A1A" />
+  <rect x="60" y="60" width="1080" height="630" fill="#F4F4F4" stroke="#C8232A" stroke-width="8" />
+  <text x="600" y="350" text-anchor="middle" font-size="56" font-family="Arial, sans-serif" fill="#1A1A1A">New Masonry Projects</text>
+  <text x="600" y="420" text-anchor="middle" font-size="28" font-family="Arial, sans-serif" fill="#6E6E6E">Image Placeholder</text>
+</svg>

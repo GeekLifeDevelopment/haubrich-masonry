@@ -1,0 +1,115 @@
+<section class="section" aria-labelledby="quote-heading">
+  <div class="container">
+    <h2 id="quote-heading">Request a Free Estimate</h2>
+    <p id="form-success" class="success-message" hidden>
+      Thanks for your request. We received your message and will contact you shortly.
+    </p>
+
+    <form
+      name="quote-request"
+      method="POST"
+      action="/contact?success=1"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      class="quote-form card"
+    >
+      <input type="hidden" name="form-name" value="quote-request" />
+      <p class="sr-only">
+        <label>
+          Don’t fill this out if you’re human: <input name="bot-field" />
+        </label>
+      </p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+            pattern="[0-9\-\+\(\)\s]{7,}"
+          />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="address">Address</label>
+          <input id="address" name="address" autocomplete="street-address" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" name="city" autocomplete="address-level2" required />
+        </div>
+
+        <div class="field">
+          <label for="zip">Zip</label>
+          <input id="zip" name="zip" autocomplete="postal-code" required pattern="\d{5}" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="projectType">Project Type</label>
+        <select id="projectType" name="projectType" required>
+          <option value="">Select a project type</option>
+          <option>Basement Waterproofing</option>
+          <option>Foundation Repair</option>
+          <option>Masonry Restoration</option>
+          <option>New Masonry Project</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="5" required></textarea>
+      </div>
+
+      <button type="submit" class="btn">Submit Request</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const success = params.get('success');
+  const successMessage = document.getElementById('form-success');
+
+  if (success === '1' && successMessage) {
+    successMessage.removeAttribute('hidden');
+  }
+</script>
+
+<style>
+  .quote-form {
+    padding: 1rem;
+  }
+
+  .success-message {
+    border-left: 4px solid var(--color-primary);
+    background: var(--color-light);
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .quote-form {
+      padding: 1.25rem;
+    }
+  }
+</style>

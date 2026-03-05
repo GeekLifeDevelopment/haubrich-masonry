@@ -1,0 +1,65 @@
+---
+const reviews = [
+  {
+    text: 'They fixed our leaking basement and explained every step clearly. The crew was professional and on time.',
+    name: 'Sarah M.'
+  },
+  {
+    text: 'Very honest company. They repaired our foundation cracks and did not push work we did not need.',
+    name: 'John R.'
+  },
+  {
+    text: 'Excellent masonry restoration on our brick exterior. The home looks better than it has in years.',
+    name: 'Karen T.'
+  },
+  {
+    text: 'Owner was on site and communication was great. We would absolutely hire Haubrich Masonry again.',
+    name: 'Mike D.'
+  }
+];
+---
+
+<section class="section" aria-labelledby="reviews-heading">
+  <div class="container">
+    <h2 id="reviews-heading">Google Review Highlights</h2>
+    <div class="reviews-grid">
+      {
+        reviews.map((review) => (
+          <article class="card review-card">
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <p>{review.text}</p>
+            <p class="reviewer">— {review.name}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .review-card {
+    padding: 1rem;
+  }
+
+  .stars {
+    color: #f4a100;
+    margin-bottom: 0.6rem;
+    font-size: 1.15rem;
+  }
+
+  .reviewer {
+    margin-bottom: 0;
+    font-weight: 700;
+  }
+
+  @media (min-width: 48rem) {
+    .reviews-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

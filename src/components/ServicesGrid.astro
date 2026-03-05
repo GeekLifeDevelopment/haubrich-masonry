@@ -1,0 +1,59 @@
+---
+import ServiceCard from './ServiceCard.astro';
+
+const services = [
+  {
+    title: 'Basement Waterproofing',
+    problem: 'Water in your basement after rain?',
+    description: 'Stop seepage, moisture, and mold with proven basement waterproofing systems.',
+    image: '/images/waterproofing-photo.jpg'
+  },
+  {
+    title: 'Foundation Repair',
+    problem: 'Noticing wall cracks or uneven floors?',
+    description: 'Restore structural stability with targeted crack repair and foundation solutions.',
+    image: '/images/foundation-photo.jpg'
+  },
+  {
+    title: 'Masonry Restoration',
+    problem: 'Brick joints crumbling or mortar failing?',
+    description: 'Repair aging brick and stone with long-lasting tuckpointing and restoration work.',
+    image: '/images/masonry-repair.jpg'
+  },
+  {
+    title: 'New Masonry Projects',
+    problem: 'Planning a new masonry upgrade for your home?',
+    description: 'Custom masonry builds for steps, walls, facades, and other residential upgrades.',
+    image: '/images/new-masonry-photo.jpg'
+  }
+];
+---
+
+<section class="section" aria-labelledby="services-heading">
+  <div class="container">
+    <h2 id="services-heading">Our Services</h2>
+    <p class="services-problem">Get clear answers and honest recommendations from a local expert.</p>
+    <div class="services-grid">
+      {services.map((service) => <ServiceCard {...service} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .services-problem {
+    font-size: 1.05rem;
+    color: var(--color-gray);
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

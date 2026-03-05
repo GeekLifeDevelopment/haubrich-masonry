@@ -1,0 +1,32 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import CallToAction from '../components/CallToAction.astro';
+---
+
+<MainLayout
+  title="About | Haubrich Masonry"
+  description="Learn about Haubrich Masonry, a locally owned Wisconsin contractor serving Racine and Kenosha since 2004."
+>
+  <section class="section">
+    <div class="container">
+      <h1>About Haubrich Masonry</h1>
+      <p>
+        Haubrich Masonry is a locally owned contractor focused on honest evaluations and quality
+        workmanship. Since 2004, we have helped homeowners with waterproofing, foundation repair,
+        restoration, and new masonry construction.
+      </p>
+      <p>
+        We keep communication simple, show up when promised, and deliver work built to handle
+        Wisconsin weather for years to come.
+      </p>
+      <p>
+        <a class="btn" href="tel:+12627707262">Call Now</a>
+        <a class="btn btn-secondary" href="/contact">Request Free Estimate</a>
+      </p>
+    </div>
+  </section>
+
+  <WhyChooseUs />
+  <CallToAction />
+</MainLayout>

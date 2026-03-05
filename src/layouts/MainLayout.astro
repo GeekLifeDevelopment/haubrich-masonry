@@ -1,0 +1,99 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/theme.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Haubrich Masonry | Basement Waterproofing & Foundation Repair Racine WI',
+  description = 'Haubrich Masonry provides basement waterproofing, foundation repair, masonry restoration, and new masonry projects in Racine, Kenosha, and Southeastern Wisconsin.',
+  ogImage = '/images/og-default.svg'
+} = Astro.props;
+
+const canonicalUrl = Astro.url.href;
+const businessUrl = Astro.site?.href ?? canonicalUrl;
+const pathname = Astro.url.pathname;
+const isContactPage = pathname === '/contact' || pathname === '/contact/';
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Haubrich Masonry',
+  url: businessUrl,
+  telephone: '+1-262-770-7262',
+  areaServed: [
+    {
+      '@type': 'City',
+      name: 'Racine'
+    },
+    {
+      '@type': 'City',
+      name: 'Kenosha'
+    },
+    {
+      '@type': 'AdministrativeArea',
+      name: 'Southeastern Wisconsin'
+    }
+  ],
+  foundingDate: '2004',
+  description,
+  serviceType: [
+    'Basement Waterproofing',
+    'Foundation Repair',
+    'Masonry Restoration',
+    'New Masonry Projects'
+  ]
+};
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Haubrich Masonry',
+  url: businessUrl,
+  description
+};
+const contactPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Haubrich Masonry',
+  url: canonicalUrl,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'Haubrich Masonry',
+    telephone: '+1-262-770-7262'
+  }
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)}></script>
+    {isContactPage && (
+      <script type="application/ld+json" set:html={JSON.stringify(contactPageSchema)}></script>
+    )}
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
